@@ -9,4 +9,4 @@ CAS 登录原理：
 
 所以要实现 django 的 uuap 登录，要用到 django 本身的 auth 中间件，以及 django_cas 插件。
 
-![process]()
+![process](https://github.com/meetbill/django-cas/blob/develop/images/cas_process.jpg)
