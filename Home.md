@@ -8,3 +8,5 @@ CAS 登录原理：
 > * 当用户再次登录，就不经过 CAS 了，还是按原 django 的验证中间件，通过 cookie+session 判断。
 
 所以要实现 django 的 uuap 登录，要用到 django 本身的 auth 中间件，以及 django_cas 插件。
+
+![process]()
