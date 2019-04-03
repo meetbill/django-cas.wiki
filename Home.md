@@ -33,11 +33,12 @@ urlparse.urljoin(settings.CAS_SERVER_URL, login_type) + '?' + urlencode(params)
 
 Step 2: 浏览器向“登陆 URL”发起重定向请求，CAS 服务端创建会话，把 TGT（Ticket Granting Ticket）放入 cookie，并返回登陆页面
 ```
+跳转到了登录页面
+```
+Step 3：用户输入用户名和密码，然后提交登陆表单。CAS 服务端通过登陆验证后，会生成一个 ST(service ticket, 简称 ticket), 然后把浏览器重定向到 ${client-service-url}?ticket=${service-ticket}
+```
 ticket = request.GET.get('ticket')
 ```
-
-Step 3：用户输入用户名和密码，然后提交登陆表单。CAS 服务端通过登陆验证后，会生成一个 ST(service ticket, 简称 ticket), 然后把浏览器重定向到 ${client-service-url}?ticket=${service-ticket}
-
 Step 4：浏览器重定向到 ${client-service-url}?ticket=${service-ticket}发起重定向请求
 
 Step 5: CAS 客户端取出 ticket，生成“ticket 验证 URL”, 然后向"ticket 验证 URL"发起 http GET 请求 "ticket 验证 URL":　http://${cas-server-host}:${cas-server-port}/cas-server/serviceValidate?ticket=${service-ticket}&service=${client-service-url}
@@ -54,6 +55,11 @@ YYY 是错误描述信息
 
 登陆成功后，CAS 客户端应该在会话中保存登陆状态信息。CAS 服务器通常在 Step 6 会建立 ticket 和 ${client-service-url}的映射关系，以便在登出时通知其业务系统清除缓存中的状态信息
 
+### TGT、ST、PGT、PT之间关系
+
+> * 1）ST是TGT签发的。用户在CAS上认证成功后，CAS生成TGT，用TGT签发一个ST，ST的ticketGrantingTicket属性值是TGT对象，然后把ST的值redirect到客户应用。
+> * 2）PGT是ST签发的。用户凭借ST去访问Proxy service，Proxy service去CAS验证ST（同时传递PgtUrl参数给CAS），如果ST验证成功，则CAS用ST签发一个PGT，PGT对象里的ticketGrantingTicket是签发ST的TGT对象。
+> * 3）PT是PGT签发的。Proxy service代理back-end service去CAS获取PT的时候，CAS根据传来的pgt参数，获取到PGT对象，然后调用其grantServiceTicket方法，生成一个PT对象。
 ### 1.2 CAS 登出流程
 
 浏览器或 CAS 客户端向“登出 URL”发起 GET 请求： "登出 URL"： https://${cas-server-host}:${cas-server-port}/cas-server/logout CAS 服务器销毁 TGT 和 ST，并向所有已登陆的业务系统发出登出通知请求
