@@ -21,9 +21,20 @@ CAS 登录原理：
 ![process](https://github.com/meetbill/django-cas/blob/develop/images/cas_process.jpg)
 
 ### 1.1 CAS 登录流程
-Step 1：浏览器向 CAS 客户端发起登陆请求，CAS 客户端生成“登陆 URL”, 并把浏览器重定向到该 URL 登陆 URL: https://${cas-server-host}:${cas-server-port}/cas-server/login?service=${client-service-url} 其中 cas-server-host: cas 认证服务器的域名 cas-server-port: cas 认证服务器的 IP client-service-url: 用于登陆成功后，浏览器重定向的 URL
+Step 1：浏览器向 CAS 客户端发起登陆请求，CAS 客户端生成“登陆 URL”, 并把浏览器重定向到该 URL 登陆 URL: https://${cas-server-host}:${cas-server-port}/cas-server/login?service=${client-service-url} 
+> * cas-server-host: cas 认证服务器的域名 
+> * cas-server-port: cas 认证服务器的端口 
+> * client-service-url: 用于登陆成功后，浏览器重定向的 URL
+```
+在 djanog-cas 中，会先判断是否可以从 cookie 中拿到 ticket，拿不到的话，调用 cas.views.py 中 _login_url 函数
+访问地址为:
+urlparse.urljoin(settings.CAS_SERVER_URL, login_type) + '?' + urlencode(params)
+```
 
 Step 2: 浏览器向“登陆 URL”发起重定向请求，CAS 服务端创建会话，把 TGT（Ticket Granting Ticket）放入 cookie，并返回登陆页面
+```
+ticket = request.GET.get('ticket')
+```
 
 Step 3：用户输入用户名和密码，然后提交登陆表单。CAS 服务端通过登陆验证后，会生成一个 ST(service ticket, 简称 ticket), 然后把浏览器重定向到 ${client-service-url}?ticket=${service-ticket}
 
