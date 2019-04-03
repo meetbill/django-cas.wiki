@@ -45,6 +45,10 @@ ticket = request.GET.get('ticket')
 ```
 
 Step 6: 如果 CAS 服务器通过 ticket 的有效性检查，那么会返回类似如下格式的 XML 片段 <!-- lang: xml --> <cas:serviceResponse xmlns:cas='http://www.yale.edu/tp/cas'> cas:authenticationSuccess cas:userAAAA</cas:user> </cas:authenticationSuccess> </cas:serviceResponse>
+```
+有效性检查:django/contrib/auth/__init__.py authenticate 函数
+对 “ticket 验证 URL” 进行验证
+```
 
 其中 AAAA 是登陆的用户名 否则返回： <!-- lang:xml --> <cas:serviceResponse xmlns:cas='http://www.yale.edu/tp/cas'> <cas:authenticationFailure code='XXX'> YYY </cas:authenticationFailure> </cas:serviceResponse>
 
