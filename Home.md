@@ -56,6 +56,7 @@ Step 6: 如果 CAS 服务器通过 ticket 的有效性检查，那么会返回�
 > * (2) django-cas 验证
 >   * `[backend:]<cas.backends.CASBackend object at 0x7f498bad1590>`
 >   * `[backend_path]:cas.backends.CASBackend`
+>     * CASBackend 中 authenticate 方法用于验证身份
 
 其中 AAAA 是登陆的用户名 否则返回： <!-- lang:xml --> <cas:serviceResponse xmlns:cas='http://www.yale.edu/tp/cas'> <cas:authenticationFailure code='XXX'> YYY </cas:authenticationFailure> </cas:serviceResponse>
 
