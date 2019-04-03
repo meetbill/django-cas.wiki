@@ -36,12 +36,13 @@ Step 2: 浏览器向“登陆 URL”发起重定向请求，CAS 服务端创建�
 跳转到了登录页面
 ```
 Step 3：用户输入用户名和密码，然后提交登陆表单。CAS 服务端通过登陆验证后，会生成一个 ST(service ticket, 简称 ticket), 然后把浏览器重定向到 ${client-service-url}?ticket=${service-ticket}
-```
-ticket = request.GET.get('ticket')
-```
+
 Step 4：浏览器重定向到 ${client-service-url}?ticket=${service-ticket}发起重定向请求
 
 Step 5: CAS 客户端取出 ticket，生成“ticket 验证 URL”, 然后向"ticket 验证 URL"发起 http GET 请求 "ticket 验证 URL":　http://${cas-server-host}:${cas-server-port}/cas-server/serviceValidate?ticket=${service-ticket}&service=${client-service-url}
+```
+ticket = request.GET.get('ticket')
+```
 
 Step 6: 如果 CAS 服务器通过 ticket 的有效性检查，那么会返回类似如下格式的 XML 片段 <!-- lang: xml --> <cas:serviceResponse xmlns:cas='http://www.yale.edu/tp/cas'> cas:authenticationSuccess cas:userAAAA</cas:user> </cas:authenticationSuccess> </cas:serviceResponse>
 
