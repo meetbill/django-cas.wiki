@@ -58,6 +58,8 @@ Step 6: 如果 CAS 服务器通过 ticket 的有效性检查，那么会返回�
 >   * `[backend_path]:cas.backends.CASBackend`
 >     * CASBackend 中 authenticate 方法用于验证身份
 
+验证时会获取 user 表 User = get_user_model()（class 'django.contrib.auth.models.User'），用于当用户验证通过后插入到表中
+
 其中 AAAA 是登陆的用户名 否则返回： <!-- lang:xml --> <cas:serviceResponse xmlns:cas='http://www.yale.edu/tp/cas'> <cas:authenticationFailure code='XXX'> YYY </cas:authenticationFailure> </cas:serviceResponse>
 
 其中：
